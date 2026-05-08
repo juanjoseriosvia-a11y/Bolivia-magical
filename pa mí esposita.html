@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolivia: The Heart of South America</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        :root {
+            --red: #D52B1E;
+            --yellow: #F9E000;
+            --green: #007934;
+            --dark: #1a1a1a;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f4f4f4;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1544390629-6798b0f1be83?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            border-bottom: 10px solid var(--yellow);
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            max-width: 1200px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            border: 2px solid transparent;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-red { background: var(--red); }
+        .btn-yellow { background: var(--yellow); color: var(--dark); }
+        .btn-green { background: var(--green); }
+        .btn-blue { background: #004d99; }
+        .btn-orange { background: #ff8c00; }
+        .btn-purple { background: #6a1b9a; }
+        .btn-pink { background: #ad1457; }
+        .btn-cyan { background: #00838f; }
+
+        .btn:hover { transform: translateY(-5px); border-color: white; }
+
+        section { padding: 80px 10%; }
+
+        .card {
+            background: white;
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .img-box {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        img { width: 100%; display: block; transition: 0.5s; }
+        img:hover { transform: scale(1.05); }
+
+        .history-list, .tradition-list, .fact-list { list-style: none; }
+        .history-list li, .tradition-list li, .fact-list li {
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 5px solid;
+        }
+
+        .person-item, .economy-item {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid transparent;
+            transition: 0.3s;
+        }
+
+        .person-item:hover { border-left-color: #6a1b9a; background: #f0f0f0; }
+
+        #map {
+            height: 450px;
+            width: 100%;
+            border-radius: 20px;
+            margin-top: 20px;
+            z-index: 1;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 60px;
+        }
+
+        @media (max-width: 992px) {
+            .content-grid { grid-template-columns: 1fr; }
+            h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BOLIVIA</h1>
+        <div class="nav-buttons">
+            <a href="#location" class="btn btn-red">Location</a>
+            <a href="#history" class="btn btn-yellow">History</a>
+            <a href="#traditions" class="btn btn-green">Traditions</a>
+            <a href="#food" class="btn btn-blue">Food & Drinks</a>
+            <a href="#tourism" class="btn btn-orange">Tourism</a>
+            <a href="#figures" class="btn btn-purple">Personalities</a>
+            <a href="#economy" class="btn btn-pink">Economy</a>
+            <a href="#facts" class="btn btn-cyan">Curiosities</a>
+        </div>
+    </header>
+
+    <section id="location">
+        <div class="card" style="border-top: 10px solid var(--red);">
+            <h2>Location & Geography</h2>
+            <div class="content-grid">
+                <div>
+                    <p>Bolivia is located in the <strong>center of South America</strong>. Known as the "Heart of the Continent," it is a landlocked country bordered by Brazil, Paraguay, Argentina, Chile, and Peru.</p>
+                    <p style="margin-top:10px;"><b>Natural Regions:</b>
+                        <br>• <i>The Altiplano:</i> A high plateau between two Andean chains.
+                        <br>• <i>The Yungas:</i> Fertile valleys transitioning into the jungle.
+                        <br>• <i>The Llanos:</i> Vast tropical plains and the Amazon basin.
+                    </p>
+                    <div id="map"></div>
+                </div>
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1595861186708-f1665a953e5e?auto=format&fit=crop&w=800&q=80" alt="Location Map">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="history">
+        <div class="card" style="border-top: 10px solid var(--yellow);">
+            <h2>Historical Timeline</h2>
+            <div class="content-grid">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1589136140305-6f3b0e35824c?auto=format&fit=crop&w=800&q=80" alt="History Ruins">
+                </div>
+                <div>
+                    <ul class="history-list">
+                        <li style="border-color: var(--yellow);"><strong>Pre-Columbian:</strong> The Tiwanaku civilization developed advanced agriculture and masonry around 1500 BC.</li>
+                        <li style="border-color: var(--yellow);"><strong>Spanish Era:</strong> In 1545, silver was found in the Cerro Rico of Potosí, funding the Spanish Empire for centuries.</li>
+                        <li style="border-color: var(--yellow);"><strong>Revolutionary Spirit:</strong> The first cries for independence in Latin America happened in Chuquisaca (1809).</li>
+                        <li style="border-color: var(--yellow);"><strong>Independence (1825):</strong> General Antonio José de Sucre and Simón Bolívar led the final liberation.</li>
+                        <li style="border-color: var(--yellow);"><strong>Modern State:</strong> The 2009 Constitution officially recognized 36 indigenous nations.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="traditions">
+        <div class="card" style="border-top: 10px solid var(--green);">
+            <h2>Rich Traditions</h2>
+            <div class="content-grid">
+                <div>
+                    <ul class="tradition-list">
+                        <li style="border-color: var(--green);"><strong>Carnival of Oruro:</strong> A world-famous religious and cultural festival blending Catholic and Andean beliefs.</li>
+                        <li style="border-color: var(--green);"><strong>Alasitas:</strong> The festival of abundance where people buy miniatures of what they desire.</li>
+                        <li style="border-color: var(--green);"><strong>Pachamama Day:</strong> Every August, offerings are made to Mother Earth to ensure prosperity.</li>
+                        <li style="border-color: var(--green);"><strong>The Tinku:</strong> An ancestral ritual combat from Northern Potosí symbolizing union and Earth fertility.</li>
+                        <li style="border-color: var(--green);"><strong>Beni's Macheteros:</strong> A majestic Amazonian dance representing the resurrection of Christ.</li>
+                    </ul>
+                </div>
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1599839401174-888494b23835?auto=format&fit=crop&w=800&q=80" alt="Tradition Dance">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="food">
+        <div class="card" style="border-top: 10px solid #004d99;">
+            <h2>Gastronomy & Local Flavors</h2>
+            <div class="content-grid">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80" alt="Food Plate">
+                </div>
+                <div>
+                    <p><strong>Salteña:</strong> The legendary mid-morning snack; a juicy baked empanada. <i>(Warning: Eat with a spoon!)</i></p>
+                    <p><strong>Pique Macho:</strong> A massive sharing plate of beef, hot dogs, fries, eggs, and locoto (hot pepper).</p>
+                    <p><strong>Majadito:</strong> Rice cooked with sun-dried beef (charque), served with fried plantains and egg.</p>
+                    <p><strong>Singani:</strong> The national grape spirit, exclusively produced in the High Valleys of Tarija.</p>
+                    <p><strong>Chicha:</strong> A traditional fermented corn drink dating back to the Inca Empire.</p>
+                    <p><strong>Api:</strong> A hot, thick corn beverage made from purple or yellow corn, served with cinnamon.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tourism">
+        <div class="card" style="border-top: 10px solid #ff8c00;">
+            <h2>Breathtaking Tourism</h2>
+            <div class="content-grid">
+                <div>
+                    <p><strong>Salar de Uyuni:</strong> 10,000 sq km of pure white salt. It's the world's largest natural mirror during the rainy season.</p>
+                    <p><strong>Lake Titicaca:</strong> Visit the floating Uros islands and the sacred Sun and Moon islands.</p>
+                    <p><strong>Madidi National Park:</strong> One of the most biodiverse places on Earth, home to jaguars and pink river dolphins.</p>
+                    <p><strong>The Jesuit Missions:</strong> Stunning 17th-century wooden churches in the tropical Chiquitania region.</p>
+                    <p><strong>Potosí:</strong> A living museum of the colonial era and the silver mines of Cerro Rico.</p>
+                </div>
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1469122312224-c5846569efe1?auto=format&fit=crop&w=800&q=80" alt="Salt Flats">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="figures">
+        <div class="card" style="border-top: 10px solid #6a1b9a;">
+            <h2>Notable Personalities</h2>
+            <div class="person-item"><strong>Túpac Katari (Julián Apaza):</strong> The Aymara revolutionary who led a massive uprising against colonial rule and laid siege to La Paz in 1781. Before his execution, he famously declared: "I shall return, and I will be millions."</div>
+            <div class="person-item"><strong>Eduardo Avaroa:</strong> The greatest civilian hero of the War of the Pacific. He died defending the Topáter Bridge in 1879, famously refusing to surrender with the defiant shout: "Surrender? Your grandmother should surrender!"</div>
+            <div class="person-item"><strong>Juana Azurduy de Padilla:</strong> A guerrilla military leader who fought for the independence of the Viceroyalty of the Río de la Plata.</div>
+            <div class="person-item"><strong>Jaime Escalante:</strong> A Bolivian educator who became famous for teaching calculus to underprivileged students in the US.</div>
+            <div class="person-item"><strong>Adela Zamudio:</strong> A pioneer feminist, poet, and writer who advocated for women's rights and education.</div>
+            <div class="person-item"><strong>Roberto Mamani Mamani:</strong> A world-renowned artist of Aymara descent known for his vibrant and colorful Andean iconography.</div>
+        </div>
+    </section>
+
+    <section id="economy">
+        <div class="card" style="border-top: 10px solid #ad1457;">
+            <h2>Economy & Resources</h2>
+            <div class="economy-item"><strong>Natural Gas:</strong> Bolivia is a strategic supplier of energy to Brazil and Argentina.</div>
+            <div class="economy-item"><strong>Mining:</strong> Historically known for silver and tin; now a major producer of zinc and lead.</div>
+            <div class="economy-item"><strong>The Lithium Triangle:</strong> Bolivia holds the largest lithium reserves in the world (Salar de Uyuni).</div>
+            <div class="economy-item"><strong>Agriculture:</strong> A global leader in the production of organic Quinoa and Brazil Nuts.</div>
+            <div class="economy-item"><strong>Soy Industry:</strong> Centered in the Santa Cruz region, soy is a primary non-mineral export.</div>
+        </div>
+    </section>
+
+    <section id="facts">
+        <div class="card" style="border-top: 10px solid #00838f;">
+            <h2>Fun Curiosities</h2>
+            <ul class="fact-list">
+                <li style="border-color: #00838f;"><strong>37 Official Languages:</strong> While Spanish is widespread, Bolivia recognizes 36 indigenous languages.</li>
+                <li style="border-color: #00838f;"><strong>World's Highest City:</strong> Potosí is often cited as the highest city in the world at 4,090m.</li>
+                <li style="border-color: #00838f;"><strong>No Coast, but a Navy:</strong> Bolivia maintains a Navy to patrol its navigable rivers and Lake Titicaca.</li>
+                <li style="border-color: #00838f;"><strong>Teleférico:</strong> La Paz has the longest and highest urban cable car system in the world.</li>
+                <li style="border-color: #00838f;"><strong>Dinosaur Tracks:</strong> Sucre is home to "Cal Orck'o," a vertical wall with over 5,000 dinosaur footprints.</li>
+                <li style="border-color: #00838f;"><strong>Clock of the South:</strong> The clock on the Congress building in La Paz turns counter-clockwise.</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Bolivia: A Land of Diversity</p>
+        <p style="font-size: 0.8rem; margin-top: 10px;">Developed with ❤️ for the Heart of South America</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        var map = L.map('map').setView([-16.2902, -63.5887], 5);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        L.marker([-16.4897, -68.1193]).addTo(map).bindPopup('<b>La Paz</b><br>Administrative Capital.');
+        L.marker([-19.0333, -65.2627]).addTo(map).bindPopup('<b>Sucre</b><br>The Constitutional Capital.');
+        L.marker([-20.1338, -67.4891]).addTo(map).bindPopup('<b>Uyuni Salt Flats</b><br>Largest on Earth.');
+        L.marker([-17.7833, -63.1821]).addTo(map).bindPopup('<b>Santa Cruz</b><br>Economic Center.');
+        L.marker([-17.3895, -66.1568]).addTo(map).bindPopup('<b>Cochabamba</b><br>The Culinary Heart.');
+        L.marker([-14.8333, -64.9000]).addTo(map).bindPopup('<b>Trinidad</b><br>Gateway to the Amazon.');
+    </script>
+</body>
+</html>
